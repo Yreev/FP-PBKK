@@ -83,6 +83,21 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Fluid Widescreen Container — mengisi layar lebar secara proporsional tanpa ruang kosong berlebihan */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 94%;
+    padding-left: clamp(1.25rem, 3vw, 3.5rem);
+    padding-right: clamp(1.25rem, 3vw, 3.5rem);
+  }
+}
+
+@media (min-width: 1800px) {
+  .container {
+    max-width: 1760px;
+  }
+}
+
 h1, h2, h3, h4, h5, h6 {
   color: var(--coza-dark);
   letter-spacing: -0.015em;
@@ -338,7 +353,7 @@ h1, h2, h3, h4, h5, h6 {
 .coza-slide {
   display: none;
   position: relative;
-  min-height: 580px;
+  min-height: clamp(520px, 66vh, 740px);
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -360,7 +375,7 @@ h1, h2, h3, h4, h5, h6 {
 .coza-slide-inner {
   position: relative;
   z-index: 2;
-  max-width: 600px;
+  max-width: 640px;
   padding: 72px 0;
 }
 
