@@ -48,6 +48,15 @@ final class LandingPageTest extends CIUnitTestCase
         $result->assertSee('Kopi Arabika Gayo Roast 250g');
         $result->assertDontSee('Headphone Bluetooth Pro ANC');
         $result->assertDontSee('Speaker Bluetooth Arsip (Nonaktif)');
+
+        // Pencarian case-insensitive (terutama untuk PostgreSQL yang peka huruf besar/kecil pada LIKE)
+        $lowercase = $this->get('/katalog?q=lampu');
+        $lowercase->assertOK();
+        $lowercase->assertSee('Lampu Meja LED Minimalis Touch');
+
+        $uppercase = $this->get('/katalog?q=LAMPU');
+        $uppercase->assertOK();
+        $uppercase->assertSee('Lampu Meja LED Minimalis Touch');
     }
 
     public function testCategoryRouteFiltersValidCategory(): void

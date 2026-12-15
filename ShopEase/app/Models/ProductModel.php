@@ -105,10 +105,13 @@ class ProductModel extends Model
             ->where('categories.is_active', 1);
 
         if ($keyword !== '') {
+            // PostgreSQL LIKE peka huruf besar/kecil; aktifkan ILIKE hanya pada driver Postgre
+            // karena BaseBuilder CI4 memanggil escapeIdentifiers('table.col') saat insensitiveSearch = true.
+            $insensitive = $this->db->DBDriver === 'Postgre';
             $this->groupStart()
-                ->like('products.name', $keyword)
-                ->orLike('products.description', $keyword)
-                ->orLike('categories.name', $keyword)
+                ->like('products.name', $keyword, 'both', null, $insensitive)
+                ->orLike('products.description', $keyword, 'both', null, $insensitive)
+                ->orLike('categories.name', $keyword, 'both', null, $insensitive)
                 ->groupEnd();
         }
 

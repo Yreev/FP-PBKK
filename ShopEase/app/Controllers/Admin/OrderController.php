@@ -47,10 +47,11 @@ class OrderController extends BaseController
             ->join('shipments', 'shipments.id_order = orders.id_order', 'left');
 
         if ($search !== '') {
+            $insensitive = $this->orderModel->db->DBDriver === 'Postgre';
             $query->groupStart()
-                ->like('orders.order_number', $search)
-                ->orLike('users.name', $search)
-                ->orLike('orders.recipient_name', $search)
+                ->like('orders.order_number', $search, 'both', null, $insensitive)
+                ->orLike('users.name', $search, 'both', null, $insensitive)
+                ->orLike('orders.recipient_name', $search, 'both', null, $insensitive)
                 ->groupEnd();
         }
 

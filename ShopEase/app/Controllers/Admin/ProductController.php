@@ -42,7 +42,8 @@ class ProductController extends BaseController
             ->join('categories', 'categories.id_category = products.id_category');
 
         if ($search !== '') {
-            $query->like('products.name', $search);
+            $insensitive = $this->productModel->db->DBDriver === 'Postgre';
+            $query->like('products.name', $search, 'both', null, $insensitive);
         }
 
         if ($categoryId > 0) {
