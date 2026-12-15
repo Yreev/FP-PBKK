@@ -1,0 +1,61 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+**/vendor/
+node_modules/
+
+# Runtime files
+**/writable/cache/*
+**/writable/logs/*
+**/writable/session/*
+**/writable/debugbar/*
+**/writable/uploads/*
+**/writable/uploads/payments/*
+
+# Keep framework & security guard files
+**/writable/*
+!**/writable/.htaccess
+!**/writable/index.html
+!**/writable/cache/
+!**/writable/cache/index.html
+!**/writable/logs/
+!**/writable/logs/index.html
+!**/writable/session/
+!**/writable/session/index.html
+!**/writable/debugbar/
+!**/writable/debugbar/index.html
+!**/writable/uploads/
+!**/writable/uploads/index.html
+!**/writable/uploads/payments/
+!**/writable/uploads/payments/.htaccess
+!**/writable/uploads/payments/index.html
+
+# Uploaded product images (keep security guards)
+**/public/uploads/products/*
+!**/public/uploads/products/.htaccess
+!**/public/uploads/products/index.html
+
+# IDE and OS
+.vscode/
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary and test artifacts
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.zip
+coverage/
+**/build/
+.phpunit.cache/
+.phpunit.result.cache
+chrome-profile/
+browser-profile/
+test-results/

@@ -1,0 +1,803 @@
+/* ==========================================================================
+   ShopEase — CozaStore Editorial Boutique Design System
+   Fonts: Poppins, Playfair Display, Montserrat (100% self-hosted)
+   ========================================================================== */
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins/Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins/Poppins-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins/Poppins-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins/Poppins-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../fonts/PlayfairDisplay/PlayfairDisplay-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../fonts/PlayfairDisplay/PlayfairDisplay-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/Montserrat/Montserrat-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --coza-accent: #717fe0;
+  --coza-accent-dark: #5b69cc;
+  --coza-accent-soft: #eef0fd;
+  --coza-dark: #222222;
+  --coza-ink: #333333;
+  --coza-muted: #666666;
+  --coza-subtle: #888888;
+  --coza-surface: #ffffff;
+  --coza-bg: #ffffff;
+  --coza-bg-soft: #f7f7f7;
+  --coza-border: #e6e6e6;
+
+  /* Map legacy Bootstrap success/primary accents cleanly into boutique aesthetic */
+  --bs-primary: #717fe0;
+  --bs-primary-rgb: 113, 127, 224;
+  --bs-link-color: #333333;
+  --bs-link-hover-color: #717fe0;
+}
+
+html,
+body {
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--coza-bg);
+  color: var(--coza-ink);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--coza-dark);
+  letter-spacing: -0.015em;
+}
+
+.font-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-brand {
+  font-family: "Montserrat", "Poppins", sans-serif;
+}
+
+/* ==========================================================================
+   CozaStore Top Bar & Minimalist Sticky Header
+   ========================================================================== */
+.se-topbar {
+  background-color: var(--coza-dark);
+  color: #b2b2b2;
+  font-size: 12px;
+  min-height: 40px;
+}
+
+.se-topbar-link {
+  color: #b2b2b2;
+  text-decoration: none;
+  padding: 0 18px;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  transition: color 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+}
+
+.se-topbar-link:last-child {
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.se-topbar-link:hover {
+  color: var(--coza-accent);
+}
+
+.se-navbar {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--coza-border);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+}
+
+.coza-logo {
+  font-family: "Montserrat", sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--coza-dark) !important;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.coza-logo-thin {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  color: #555555;
+}
+
+.se-nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--coza-ink) !important;
+  padding: 0.5rem 0.9rem !important;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.se-nav-link:hover,
+.se-nav-link.active {
+  color: var(--coza-accent) !important;
+}
+
+.coza-icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--coza-dark);
+  padding: 6px 10px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: color 0.25s ease;
+  cursor: pointer;
+}
+
+.coza-icon-btn:hover {
+  color: var(--coza-accent);
+}
+
+.coza-noti-badge {
+  position: absolute;
+  top: -2px;
+  right: 1px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background-color: var(--coza-accent);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* Full-screen CozaStore Search Modal */
+.coza-search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.coza-search-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.coza-search-box {
+  width: 100%;
+  max-width: 780px;
+  position: relative;
+}
+
+.coza-search-form {
+  display: flex;
+  align-items: center;
+  border: 2px solid var(--coza-border);
+  background: #ffffff;
+  height: 76px;
+  padding: 0 20px;
+  transition: border-color 0.25s ease;
+}
+
+.coza-search-form:focus-within {
+  border-color: var(--coza-accent);
+}
+
+.coza-search-form input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--coza-dark);
+  background: transparent;
+}
+
+/* ==========================================================================
+   CozaStore Buttons (Pill & Clean Minimal)
+   ========================================================================== */
+.btn-se-primary {
+  background-color: var(--coza-accent);
+  border: 1px solid var(--coza-accent);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  border-radius: 999px;
+  padding: 0.55rem 1.45rem;
+  transition: all 0.28s ease;
+}
+
+.btn-se-primary:hover,
+.btn-se-primary:focus {
+  background-color: var(--coza-dark);
+  border-color: var(--coza-dark);
+  color: #ffffff;
+}
+
+.btn-se-dark {
+  background-color: var(--coza-dark);
+  border: 1px solid var(--coza-dark);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.65rem 1.75rem;
+  transition: all 0.28s ease;
+}
+
+.btn-se-dark:hover,
+.btn-se-dark:focus {
+  background-color: var(--coza-accent);
+  border-color: var(--coza-accent);
+  color: #ffffff;
+}
+
+.btn-se-outline {
+  background-color: transparent;
+  border: 1px solid var(--coza-dark);
+  color: var(--coza-dark);
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: 999px;
+  padding: 0.5rem 1.35rem;
+  transition: all 0.28s ease;
+}
+
+.btn-se-outline:hover,
+.btn-se-outline.active {
+  background-color: var(--coza-accent);
+  border-color: var(--coza-accent);
+  color: #ffffff;
+}
+
+.btn-sm.btn-se-primary,
+.btn-sm.btn-se-outline,
+.btn-sm.btn-se-dark {
+  font-size: 13px;
+  padding: 0.35rem 1rem;
+}
+
+.btn-lg.btn-se-primary,
+.btn-lg.btn-se-dark {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.85rem 2.2rem;
+}
+
+/* ==========================================================================
+   CozaStore Full-Bleed Editorial Hero Slider
+   ========================================================================== */
+.coza-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: #f3f3f3;
+}
+
+.coza-slide {
+  display: none;
+  position: relative;
+  min-height: 580px;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  align-items: center;
+}
+
+.coza-slide.is-active {
+  display: flex;
+  animation: cozaFadeIn 0.55s ease;
+}
+
+.coza-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.55) 48%, rgba(255, 255, 255, 0.08) 100%);
+}
+
+.coza-slide-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  padding: 72px 0;
+}
+
+.coza-slide-eyebrow {
+  display: inline-block;
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--coza-ink);
+  margin-bottom: 12px;
+}
+
+.coza-slide-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.5rem, 5.2vw, 4.1rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--coza-dark);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.coza-slide-desc {
+  font-size: 15px;
+  color: #555555;
+  margin-bottom: 32px;
+  max-width: 480px;
+}
+
+.coza-hero-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(34, 34, 34, 0.14);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--coza-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.coza-hero-nav:hover {
+  background: var(--coza-accent);
+  border-color: var(--coza-accent);
+  color: #ffffff;
+}
+
+.coza-hero-prev { left: 20px; }
+.coza-hero-next { right: 20px; }
+
+.coza-hero-dots {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+}
+
+.coza-hero-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(34, 34, 34, 0.25);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.coza-hero-dot.is-active {
+  width: 28px;
+  background: var(--coza-accent);
+}
+
+@keyframes cozaFadeIn {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+/* ==========================================================================
+   CozaStore 3-Column Editorial Category Banners (.block1)
+   ========================================================================== */
+.coza-banner {
+  position: relative;
+  border: 1px solid var(--coza-border);
+  overflow: hidden;
+  background: #f5f5f5;
+  aspect-ratio: 37 / 25;
+}
+
+.coza-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.coza-banner:hover img {
+  transform: scale(1.06);
+}
+
+.coza-banner-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 30px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  background-color: rgba(103, 117, 214, 0);
+  transition: background-color 0.35s ease;
+}
+
+.coza-banner:hover .coza-banner-overlay {
+  background-color: rgba(103, 117, 214, 0.82);
+}
+
+.coza-banner-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--coza-dark);
+  line-height: 1.15;
+  transition: color 0.35s ease;
+}
+
+.coza-banner-sub {
+  font-size: 13px;
+  color: #555555;
+  transition: color 0.35s ease;
+}
+
+.coza-banner-cta {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  border-bottom: 2px solid #ffffff;
+  padding-bottom: 4px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.coza-banner:hover .coza-banner-title,
+.coza-banner:hover .coza-banner-sub {
+  color: #ffffff;
+}
+
+.coza-banner:hover .coza-banner-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   CozaStore Section Headings & Underline Filter Tabs
+   ========================================================================== */
+.coza-section-title {
+  font-size: 32px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--coza-dark);
+}
+
+.se-filter-pill {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--coza-subtle);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 2px;
+  margin-right: 22px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.se-filter-pill:hover,
+.se-filter-pill.active {
+  color: var(--coza-dark);
+  border-bottom-color: var(--coza-dark);
+}
+
+/* ==========================================================================
+   CozaStore Minimalist Borderless Product Card (.block2)
+   ========================================================================== */
+.se-product-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  transition: transform 0.25s ease;
+}
+
+.se-product-thumb {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--coza-bg-soft);
+}
+
+.se-product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s ease;
+}
+
+.se-product-card:hover .se-product-thumb img {
+  transform: scale(1.07);
+}
+
+.se-badge-promo {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background-color: var(--coza-dark);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.coza-quick-add {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 3;
+  white-space: nowrap;
+}
+
+.se-product-card:hover .coza-quick-add,
+.se-product-card:focus-within .coza-quick-add {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.coza-quick-btn {
+  background-color: #ffffff;
+  color: var(--coza-dark);
+  border: none;
+  border-radius: 999px;
+  padding: 9px 22px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  transition: all 0.25s ease;
+}
+
+.coza-quick-btn:hover {
+  background-color: var(--coza-dark);
+  color: #ffffff;
+}
+
+.coza-prod-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #555555;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.coza-prod-title:hover {
+  color: var(--coza-accent);
+}
+
+.se-price-current {
+  color: var(--coza-dark);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.se-price-old {
+  color: #999999;
+  text-decoration: line-through;
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   CozaStore Page Title Header (Catalog, Cart, Checkout, Auth)
+   ========================================================================== */
+.coza-page-hero {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  padding: 68px 0;
+  text-align: center;
+}
+
+.coza-page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(34, 34, 34, 0.52);
+}
+
+.coza-page-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.coza-page-hero h1 {
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Editorial Strip, Cards & Admin Polish
+   ========================================================================== */
+.coza-editorial-strip {
+  background-color: var(--coza-bg-soft);
+  border-top: 1px solid var(--coza-border);
+  border-bottom: 1px solid var(--coza-border);
+}
+
+.se-step-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--coza-dark);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.se-status-chip {
+  background-color: #ffffff;
+  border: 1px solid var(--coza-border);
+  border-radius: 999px;
+  padding: 0.42rem 0.95rem;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--coza-dark);
+}
+
+.card {
+  border-color: var(--coza-border) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--coza-accent);
+  box-shadow: 0 0 0 0.2rem rgba(113, 127, 224, 0.16);
+}
+
+.page-item.active .page-link {
+  background-color: var(--coza-dark);
+  border-color: var(--coza-dark);
+}
+
+.page-link {
+  color: var(--coza-ink);
+}
+
+.page-link:hover {
+  color: var(--coza-accent);
+}
+
+/* ==========================================================================
+   CozaStore Dark Editorial Footer (#222222)
+   ========================================================================== */
+.se-footer {
+  background-color: var(--coza-dark);
+  color: #b2b2b2;
+  font-size: 13px;
+}
+
+.se-footer h6 {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 20px;
+}
+
+.se-footer a {
+  color: #b2b2b2;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.se-footer a:hover {
+  color: var(--coza-accent);
+}
+
+.coza-footer-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  width: 100%;
+  padding: 8px 0;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.coza-footer-input:focus {
+  border-bottom-color: var(--coza-accent);
+}
+
+.coza-footer-input::placeholder {
+  color: #888888;
+}
+
+@media (max-width: 767.98px) {
+  .coza-slide {
+    min-height: 440px;
+  }
+  .coza-hero-nav {
+    display: none;
+  }
+  .coza-quick-add {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}

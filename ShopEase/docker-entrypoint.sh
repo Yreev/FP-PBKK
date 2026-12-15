@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Konfigurasi port Apache dinamis untuk Render / Koyeb / Railway / Fly.io
+LISTEN_PORT="${PORT:-8080}"
+sed -ri "s/Listen [0-9]+/Listen ${LISTEN_PORT}/g" /etc/apache2/ports.conf
+sed -ri "s/<VirtualHost \*:([0-9]+)>/<VirtualHost *:${LISTEN_PORT}>/g" /etc/apache2/sites-available/000-default.conf
+
+# Pastikan direktori writable & upload memiliki izin yang benar
+mkdir -p /var/www/html/writable/cache \
+         /var/www/html/writable/logs \
+         /var/www/html/writable/session \
+         /var/www/html/writable/uploads/payments \
+         /var/www/html/public/uploads/products
+chown -R www-data:www-data /var/www/html/writable /var/www/html/public/uploads
+
+# Jalankan migrasi otomatis saat DATABASE_URL atau konfigurasi DB tersedia
+if [[ "${SHOPEASE_AUTO_MIGRATE:-true}" == "true" ]]; then
+    echo "[ShopEase] Running database migrations..."
+    php spark migrate --force || echo "[ShopEase] Migration warning: verify DB connection."
+fi
+
+# Opsional: seed data katalog & akun demo sekali saat pertama kali deploy
+if [[ "${SHOPEASE_AUTO_SEED:-false}" == "true" ]]; then
+    echo "[ShopEase] Running initial database seeder..."
+    php spark db:seed DatabaseSeeder || echo "[ShopEase] Seeder skipped or already populated."
+fi
+
+exec "$@"

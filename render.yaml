@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: shopease-fp
+    runtime: docker
+    rootDir: ShopEase
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: CI_ENVIRONMENT
+        value: production
+      - key: app.indexPage
+        value: ""
+      - key: app.forceGlobalSecureRequests
+        value: "true"
+      - key: cookie.secure
+        value: "true"
+      - key: cookie.httponly
+        value: "true"
+      - key: cookie.samesite
+        value: Lax
+      - key: SHOPEASE_AUTO_MIGRATE
+        value: "true"
+      - key: SHOPEASE_AUTO_SEED
+        value: "true"
+      - key: app.baseURL
+        sync: false
+      - key: encryption.key
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
