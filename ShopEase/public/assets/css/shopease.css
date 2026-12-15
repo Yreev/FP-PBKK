@@ -493,12 +493,12 @@ h1, h2, h3, h4, h5, h6 {
   flex-direction: column;
   justify-content: space-between;
   text-decoration: none;
-  background-color: rgba(103, 117, 214, 0);
-  transition: background-color 0.35s ease;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.52) 44%, rgba(255, 255, 255, 0) 78%);
+  transition: background 0.35s ease, background-color 0.35s ease;
 }
 
 .coza-banner:hover .coza-banner-overlay {
-  background-color: rgba(103, 117, 214, 0.82);
+  background: rgba(103, 117, 214, 0.84);
 }
 
 .coza-banner-title {

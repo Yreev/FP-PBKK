@@ -184,7 +184,7 @@ class ProductManagementSeeder extends Seeder
                 'stock'          => 0,
                 'sold'           => 12,
                 'badge'          => null,
-                'fallback_image' => 'assets/img/coza/product-09.jpg',
+                'fallback_image' => 'assets/img/coza/product-04.jpg',
                 'status'         => 'tidak_tersedia',
             ],
         ];
