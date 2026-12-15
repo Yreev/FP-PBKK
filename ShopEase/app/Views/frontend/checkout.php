@@ -19,7 +19,7 @@ $account = $account ?? [];
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
             <div>
                 <h1 class="h3 fw-bold mb-1">Checkout Pesanan</h1>
-                <p class="text-muted small mb-0">Konfirmasi alamat pengiriman, pilih kurir &amp; metode pembayaran. Total dihitung ulang oleh server.</p>
+                <p class="text-muted small mb-0">Lengkapi alamat pengiriman, pilih layanan kurir, dan metode pembayaran Anda.</p>
             </div>
             <a href="<?= site_url('keranjang') ?>" class="btn btn-outline-secondary btn-sm">&larr; Kembali ke Keranjang</a>
         </div>
@@ -205,7 +205,7 @@ $account = $account ?? [];
                                 Buat Pesanan Sekarang
                             </button>
                             <small class="d-block text-muted text-center">
-                                Harga snapshot, ongkir, dan pengurangan stok diproses dalam transaksi database atomik (BR-004, BR-010).
+                                Ketersediaan stok dan total pembayaran akan dikonfirmasi otomatis saat pesanan dibuat.
                             </small>
                         </div>
                     </div>

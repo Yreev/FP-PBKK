@@ -15,7 +15,7 @@ $statusLabels = $statusLabels ?? [];
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <div>
                 <span class="badge text-bg-success-subtle text-success border border-success-subtle mb-2">
-                    Akun Terautentikasi · <?= esc(strtoupper($account['role'] ?? 'customer')) ?>
+                    Akun Saya · <?= esc(strtoupper($account['role'] ?? 'customer')) ?>
                 </span>
                 <h1 class="h2 fw-bold mb-1">Profil &amp; Buku Alamat</h1>
                 <p class="text-muted mb-0">Kelola informasi akun, alamat pengiriman tersimpan, dan pantau transaksi terbaru.</p>

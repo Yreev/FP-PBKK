@@ -14,7 +14,7 @@
     <div class="container">
         <h1 class="mb-2"><?= $activeCategory !== null ? esc($activeCategory['name']) : 'Katalog Produk ShopEase' ?></h1>
         <p class="text-white-50 small mb-0">
-            <?= $activeCategory !== null ? esc($activeCategory['description']) : 'Koleksi pilihan aktif dengan harga dan stok tervalidasi real-time.' ?>
+            <?= $activeCategory !== null ? esc($activeCategory['description']) : 'Koleksi pilihan terbaik dengan ketersediaan stok terbaru.' ?>
         </p>
     </div>
 </section>

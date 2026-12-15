@@ -87,9 +87,9 @@ use App\Models\ProductModel;
                 </form>
 
                 <div class="border-top pt-4 small text-muted d-grid gap-2">
-                    <div><strong>Jaminan Harga Snapshot:</strong> Harga terkunci saat pesanan dibuat (BR-004).</div>
+                    <div><strong>Jaminan Harga Tetap:</strong> Harga terkunci sesuai saat pesanan dibuat.</div>
                     <div><strong>Gratis Ongkir Reguler:</strong> Untuk total belanja minimal Rp 500.000.</div>
-                    <div><strong>Checkout Aman:</strong> Memerlukan akun customer terautentikasi (BR-001).</div>
+                    <div><strong>Belanja Aman:</strong> Transaksi terlindungi dengan pelacakan pesanan lengkap.</div>
                 </div>
             </div>
         </div>

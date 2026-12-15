@@ -16,7 +16,7 @@ $currentUser = $currentUser ?? null;
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 pb-3 mb-4 border-bottom">
             <div>
                 <h1 class="h3 fw-bold text-uppercase mb-1">Keranjang Belanja</h1>
-                <p class="text-muted small mb-0">Subtotal item dan total transaksi dihitung ulang di sisi server (BR-005).</p>
+                <p class="text-muted small mb-0">Periksa kembali produk pilihan Anda sebelum melanjutkan ke pembayaran.</p>
             </div>
             <div class="d-flex gap-2">
                 <a href="<?= site_url('katalog') ?>" class="btn btn-se-outline btn-sm">Lanjut Belanja</a>
@@ -127,18 +127,18 @@ $currentUser = $currentUser ?? null;
                                 Lanjut ke Checkout
                             </a>
                             <small class="d-block text-muted text-center">
-                                Harga &amp; stok divalidasi ulang secara atomik di server.
+                                Ketersediaan stok dan total akhir dikonfirmasi saat checkout.
                             </small>
                         <?php elseif ($currentUser !== null): ?>
                             <div class="alert alert-light border small mb-0">
-                                Anda login sebagai <strong><?= esc(strtoupper($currentUser['role'])) ?></strong>. Checkout hanya tersedia untuk akun <strong>Customer</strong> (BR-001).
+                                Anda masuk sebagai <strong><?= esc(strtoupper($currentUser['role'])) ?></strong>. Silakan gunakan akun <strong>Customer</strong> untuk melanjutkan checkout.
                             </div>
                         <?php else: ?>
                             <a href="<?= site_url('login') ?>" class="btn btn-se-dark w-100 mb-3">
                                 Masuk untuk Checkout
                             </a>
                             <small class="d-block text-muted text-center">
-                                Keranjang Anda otomatis tersinkron ke akun saat login (BR-001).
+                                Masuk ke akun Anda agar keranjang tersimpan otomatis dan siap checkout.
                             </small>
                         <?php endif; ?>
                     </div>

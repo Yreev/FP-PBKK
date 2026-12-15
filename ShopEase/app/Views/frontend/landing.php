@@ -29,7 +29,7 @@ $topBanners = array_slice($categories, 0, 3);
                 <span class="coza-slide-eyebrow">Koleksi Pilihan 2026</span>
                 <h1 class="coza-slide-title">New Season<br>Essentials</h1>
                 <p class="coza-slide-desc">
-                    Belanja Kebutuhan Harian Lebih Mudah, Cepat, dan Terpercaya — katalog aktif terpusat, checkout aman tervalidasi server, hingga pelacakan resi transparan.
+                    Belanja Kebutuhan Harian Lebih Mudah, Cepat, dan Terpercaya — koleksi pilihan terbaik, pembayaran mudah, hingga pelacakan pengiriman transparan.
                 </p>
                 <div class="d-flex flex-wrap gap-3">
                     <a href="<?= site_url('katalog') ?>" class="btn btn-se-primary btn-lg">Belanja Sekarang</a>
@@ -46,7 +46,7 @@ $topBanners = array_slice($categories, 0, 3);
                 <span class="coza-slide-eyebrow">Gaya Hidup &amp; Perangkat Modern</span>
                 <h2 class="coza-slide-title">Curated<br>Collection</h2>
                 <p class="coza-slide-desc">
-                    Nikmati gratis ongkir reguler untuk setiap transaksi minimal Rp 500.000 dengan harga snapshot terkunci otomatis di sisi server.
+                    Nikmati gratis ongkir reguler untuk setiap transaksi minimal Rp 500.000 ke seluruh Indonesia.
                 </p>
                 <a href="<?= site_url('katalog?sort=terlaris') ?>" class="btn btn-se-dark btn-lg">Produk Terlaris</a>
             </div>

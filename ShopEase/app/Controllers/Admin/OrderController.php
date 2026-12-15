@@ -397,7 +397,7 @@ class OrderController extends BaseController
 
         if (($order['payment']['payment_status'] ?? '') === PaymentModel::STATUS_VERIFIED) {
             return redirect()->to(site_url('admin/orders/' . $id))
-                ->with('error', 'Pesanan yang sudah dibayar dan diverifikasi tidak dapat dibatalkan atau dihapus (BR-011).');
+                ->with('error', 'Pesanan yang sudah dibayar dan diverifikasi tidak dapat dibatalkan atau dihapus.');
         }
 
         if ($order['order_status'] === OrderModel::STATUS_CANCELLED) {

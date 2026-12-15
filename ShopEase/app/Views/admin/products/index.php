@@ -13,7 +13,7 @@ $lowStockLimit = (int) ($lowStockLimit ?? 5);
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <div>
                 <span class="badge text-bg-success-subtle text-success border border-success-subtle mb-2">
-                    Modul Product Management · <?= esc(strtoupper($currentUser['role'] ?? 'STAFF')) ?>
+                    Manajemen Produk · <?= esc(strtoupper($currentUser['role'] ?? 'STAFF')) ?>
                 </span>
                 <h1 class="h3 fw-bold mb-1">Product Management</h1>
                 <p class="text-muted mb-0">Kelola katalog produk, stok inventaris, dan gambar produk ShopEase.</p>

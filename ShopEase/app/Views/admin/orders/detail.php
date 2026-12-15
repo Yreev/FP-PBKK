@@ -43,14 +43,14 @@ $payInfo  = $paymentMethods[$payment['method'] ?? 'transfer_bca'] ?? ['label' =>
                 <!-- Rincian Item -->
                 <div class="card border rounded-4 shadow-sm mb-4">
                     <div class="card-header bg-white py-3">
-                        <h2 class="h6 fw-bold mb-0">Item Pesanan (Snapshot Harga)</h2>
+                        <h2 class="h6 fw-bold mb-0">Item Pesanan</h2>
                     </div>
                     <div class="table-responsive">
                         <table class="table align-middle mb-0">
                             <thead class="table-light">
                                 <tr>
                                     <th>Produk</th>
-                                    <th class="text-end">Harga Snapshot</th>
+                                    <th class="text-end">Harga Satuan</th>
                                     <th class="text-center">Qty</th>
                                     <th class="text-end">Subtotal</th>
                                 </tr>
@@ -102,7 +102,7 @@ $payInfo  = $paymentMethods[$payment['method'] ?? 'transfer_bca'] ?? ['label' =>
                 <!-- Audit Trail -->
                 <div class="card border rounded-4 shadow-sm">
                     <div class="card-header bg-white py-3">
-                        <h2 class="h6 fw-bold mb-0">Audit Trail Status Pesanan (BR-012)</h2>
+                        <h2 class="h6 fw-bold mb-0">Riwayat Status Pesanan</h2>
                     </div>
                     <div class="card-body">
                         <ul class="list-unstyled mb-0">
@@ -143,7 +143,7 @@ $payInfo  = $paymentMethods[$payment['method'] ?? 'transfer_bca'] ?? ['label' =>
                             <div class="mb-3">
                                 <a href="<?= site_url('bukti-pembayaran/' . $order['order_number']) ?>" target="_blank" rel="noopener noreferrer"
                                     class="btn btn-outline-primary btn-sm w-100">
-                                    Buka Bukti Pembayaran (Privat)
+                                    Lihat Bukti Pembayaran
                                 </a>
                             </div>
                         <?php else: ?>
@@ -166,7 +166,7 @@ $payInfo  = $paymentMethods[$payment['method'] ?? 'transfer_bca'] ?? ['label' =>
                             </form>
                         <?php elseif (! $isAdmin && $pCode === PaymentModel::STATUS_SUBMITTED): ?>
                             <div class="alert alert-info small mb-0">
-                                Sesuai BR-007, verifikasi pembayaran hanya dapat dilakukan oleh <strong>Administrator</strong>.
+                                Verifikasi pembayaran hanya dapat dilakukan oleh <strong>Administrator</strong>.
                             </div>
                         <?php endif; ?>
                     </div>

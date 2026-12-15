@@ -115,8 +115,8 @@ $inventoryAlerts = $inventoryAlerts ?? [];
         <!-- Tabel Daftar Pengguna -->
         <div class="card border rounded-4 shadow-sm mb-4">
             <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                <h2 class="h5 fw-bold mb-0">Daftar Pengguna Terdaftar (db_shopease.users)</h2>
-                <span class="small text-muted">Password tersimpan sebagai hash terenkripsi</span>
+                <h2 class="h5 fw-bold mb-0">Daftar Pengguna Terdaftar</h2>
+                <span class="small text-muted">Pelanggan &amp; tim operasional</span>
             </div>
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">

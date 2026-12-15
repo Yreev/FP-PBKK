@@ -43,8 +43,8 @@ $payInfo  = $paymentMethods[$payment['method'] ?? 'transfer_bca'] ?? ['label' =>
                 <!-- Rincian Item Snapshot -->
                 <div class="card border rounded-4 shadow-sm mb-4">
                     <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                        <h2 class="h6 fw-bold mb-0">Rincian Produk (Harga Snapshot)</h2>
-                        <span class="small text-muted">BR-004 &amp; BR-005</span>
+                        <h2 class="h6 fw-bold mb-0">Rincian Produk</h2>
+                        <span class="small text-muted"><?= esc(count($order['items'])) ?> item</span>
                     </div>
                     <div class="table-responsive">
                         <table class="table align-middle mb-0">

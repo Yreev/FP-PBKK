@@ -158,22 +158,22 @@ class HomeController extends BaseController
             [
                 'icon'        => 'catalog',
                 'title'       => 'Katalog & Stok Real-Time',
-                'description' => 'Produk aktif dan ketersediaan stok terhubung langsung ke database secara transparan.',
+                'description' => 'Informasi ketersediaan produk selalu diperbarui agar pengalaman belanja lebih nyaman.',
             ],
             [
                 'icon'        => 'shield',
-                'title'       => 'Checkout Tervalidasi Server',
-                'description' => 'Harga snapshot dan total pesanan dihitung ulang di server dengan transaksi atomik.',
+                'title'       => 'Transaksi Aman & Transparan',
+                'description' => 'Harga tertera jelas dalam Rupiah tanpa biaya tersembunyi saat checkout.',
             ],
             [
                 'icon'        => 'receipt',
-                'title'       => 'Verifikasi Pembayaran Aman',
-                'description' => 'Bukti transfer disimpan di penyimpanan privat terotorisasi dan diverifikasi admin.',
+                'title'       => 'Verifikasi Pembayaran Cepat',
+                'description' => 'Unggah bukti transfer dengan mudah dan dapatkan pembaruan status langsung di akun Anda.',
             ],
             [
                 'icon'        => 'truck',
                 'title'       => 'Pelacakan Kurir & Resi',
-                'description' => 'Pantau progres pesanan dari pengemasan operator, nomor resi, hingga tiba di tujuan.',
+                'description' => 'Pantau progres pesanan dari pengemasan, nomor resi, hingga paket tiba di tujuan.',
             ],
         ];
     }

@@ -12,7 +12,7 @@ $queryStr = http_build_query(array_filter($filters, static fn ($v): bool => $v !
     <div class="container">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <div>
-                <span class="badge text-bg-success-subtle text-success border border-success-subtle mb-2">Administrator Report · FR-019</span>
+                <span class="badge text-bg-success-subtle text-success border border-success-subtle mb-2">Laporan Penjualan</span>
                 <h1 class="h3 fw-bold mb-1">Laporan Penjualan ShopEase</h1>
                 <p class="text-muted small mb-0">Rekap transaksi, omzet terverifikasi, produk terlaris, dan ekspor CSV aman.</p>
             </div>

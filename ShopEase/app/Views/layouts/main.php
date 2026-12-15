@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= esc($pageTitle ?? 'ShopEase — Online Store') ?></title>
-    <meta name="description" content="ShopEase adalah aplikasi toko online berbasis CodeIgniter 4 untuk menjelajahi katalog produk terpusat, mengelola keranjang, checkout aman, dan memantau pengiriman.">
+    <meta name="description" content="ShopEase — Toko online modern dengan koleksi pilihan terbaik, pengiriman cepat, dan pelacakan pesanan transparan.">
     <link rel="stylesheet" href="<?= base_url('assets/css/bootstrap.min.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/shopease.css') ?>">
 </head>
