@@ -22,7 +22,7 @@ use App\Models\ProductModel;
             <!-- CozaStore Tall Gallery -->
             <div class="col-lg-6">
                 <div class="bg-light overflow-hidden border">
-                    <img id="product-main-image" src="<?= base_url($product['image']) ?>" alt="<?= esc($product['name']) ?>" class="img-fluid w-100" style="aspect-ratio: 4/5; object-fit: cover;">
+                    <img id="product-main-image" src="<?= ProductModel::assetUrl($product['image']) ?>" alt="<?= esc($product['name']) ?>" class="img-fluid w-100" style="aspect-ratio: 4/5; object-fit: cover;">
                 </div>
                 <?php if (! empty($gallery) && count($gallery) > 1): ?>
                     <div class="d-flex flex-wrap gap-2 mt-3">

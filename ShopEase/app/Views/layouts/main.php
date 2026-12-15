@@ -6,7 +6,7 @@
     <title><?= esc($pageTitle ?? 'ShopEase — Online Store') ?></title>
     <meta name="description" content="ShopEase — Toko online modern dengan koleksi pilihan terbaik, pengiriman cepat, dan pelacakan pesanan transparan.">
     <link rel="stylesheet" href="<?= base_url('assets/css/bootstrap.min.css') ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/css/shopease.css') ?>">
+    <link rel="stylesheet" href="<?= \App\Models\ProductModel::assetUrl('assets/css/shopease.css') ?>">
 </head>
 <body class="d-flex flex-column min-vh-100">
     <?= $this->include('layouts/navbar') ?>
@@ -33,6 +33,6 @@
     </main>
 
     <script src="<?= base_url('assets/js/bootstrap.bundle.min.js') ?>"></script>
-    <script src="<?= base_url('assets/js/shopease.js') ?>"></script>
+    <script src="<?= \App\Models\ProductModel::assetUrl('assets/js/shopease.js') ?>"></script>
 </body>
 </html>

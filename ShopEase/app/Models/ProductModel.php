@@ -26,9 +26,33 @@ class ProductModel extends Model
     ];
     protected $useTimestamps = true;
 
+    /** @var array<string, string> */
+    private static array $assetVersionCache = [];
+
     public static function formatRupiah(int|float|string $amount): string
     {
         return 'Rp ' . number_format((float) $amount, 0, ',', '.');
+    }
+
+    /**
+     * Hasilkan URL aset statis dengan content-hash query (?v=...) agar browser
+     * tidak pernah menyajikan foto/CSS lama dari cache setelah pembaruan.
+     */
+    public static function assetUrl(string $relativePath): string
+    {
+        $clean = ltrim($relativePath, '/');
+        $url   = base_url($clean);
+
+        if (! isset(self::$assetVersionCache[$clean])) {
+            $fullPath = FCPATH . str_replace('/', DIRECTORY_SEPARATOR, $clean);
+            self::$assetVersionCache[$clean] = is_file($fullPath)
+                ? substr((string) md5_file($fullPath), 0, 8)
+                : '';
+        }
+
+        return self::$assetVersionCache[$clean] !== ''
+            ? $url . '?v=' . self::$assetVersionCache[$clean]
+            : $url;
     }
 
     /**

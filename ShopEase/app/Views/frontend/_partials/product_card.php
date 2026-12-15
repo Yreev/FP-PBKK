@@ -8,7 +8,7 @@ use App\Models\ProductModel;
     <article class="se-product-card h-100 d-flex flex-column">
         <div class="se-product-thumb">
             <a href="<?= site_url('produk/' . $product['slug']) ?>" class="d-block w-100 h-100">
-                <img src="<?= base_url($product['image']) ?>" alt="<?= esc($product['name']) ?>">
+                <img src="<?= ProductModel::assetUrl($product['image']) ?>" alt="<?= esc($product['name']) ?>">
             </a>
 
             <?php if (! empty($product['badge'])): ?>

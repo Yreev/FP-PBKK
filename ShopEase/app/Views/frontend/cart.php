@@ -62,7 +62,7 @@ $currentUser = $currentUser ?? null;
                                         <tr>
                                             <td class="ps-4 py-3">
                                                 <div class="d-flex align-items-center gap-3">
-                                                    <img src="<?= base_url($p['image']) ?>" alt="<?= esc($p['name']) ?>" class="border" style="width: 60px; height: 74px; object-fit: cover;">
+                                                    <img src="<?= ProductModel::assetUrl($p['image']) ?>" alt="<?= esc($p['name']) ?>" class="border" style="width: 60px; height: 74px; object-fit: cover;">
                                                     <div>
                                                         <a href="<?= site_url('produk/' . $p['slug']) ?>" class="fw-medium text-dark text-decoration-none d-block">
                                                             <?= esc($p['name']) ?>

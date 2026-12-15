@@ -23,7 +23,7 @@ $topBanners = array_slice($categories, 0, 3);
 <!-- 1. CozaStore Full-Bleed Editorial Hero Slider -->
 <section class="coza-hero" data-coza-slider aria-label="Sorotan koleksi ShopEase">
     <!-- Slide 1 -->
-    <div class="coza-slide is-active" data-coza-slide style="background-image: url('<?= base_url('assets/img/coza/slide-01.jpg') ?>');">
+    <div class="coza-slide is-active" data-coza-slide style="background-image: url('<?= ProductModel::assetUrl('assets/img/coza/slide-01.jpg') ?>');">
         <div class="container">
             <div class="coza-slide-inner">
                 <span class="coza-slide-eyebrow">Koleksi Pilihan 2026</span>
@@ -40,7 +40,7 @@ $topBanners = array_slice($categories, 0, 3);
     </div>
 
     <!-- Slide 2 -->
-    <div class="coza-slide" data-coza-slide style="background-image: url('<?= base_url('assets/img/coza/slide-02.jpg') ?>');">
+    <div class="coza-slide" data-coza-slide style="background-image: url('<?= ProductModel::assetUrl('assets/img/coza/slide-02.jpg') ?>');">
         <div class="container">
             <div class="coza-slide-inner">
                 <span class="coza-slide-eyebrow">Gaya Hidup &amp; Perangkat Modern</span>
@@ -54,7 +54,7 @@ $topBanners = array_slice($categories, 0, 3);
     </div>
 
     <!-- Slide 3 -->
-    <div class="coza-slide" data-coza-slide style="background-image: url('<?= base_url('assets/img/coza/slide-03.jpg') ?>');">
+    <div class="coza-slide" data-coza-slide style="background-image: url('<?= ProductModel::assetUrl('assets/img/coza/slide-03.jpg') ?>');">
         <div class="container">
             <div class="coza-slide-inner">
                 <span class="coza-slide-eyebrow">Kualitas &amp; Stok Real-Time</span>
@@ -98,7 +98,7 @@ $topBanners = array_slice($categories, 0, 3);
             <?php foreach ($topBanners as $idx => $cat): ?>
                 <div class="col-md-6 col-xl-4">
                     <div class="coza-banner">
-                        <img src="<?= base_url($bannerPhotos[$idx] ?? 'assets/img/coza/banner-01.jpg') ?>" alt="<?= esc($cat['name']) ?>">
+                        <img src="<?= ProductModel::assetUrl($bannerPhotos[$idx] ?? 'assets/img/coza/banner-01.jpg') ?>" alt="<?= esc($cat['name']) ?>">
                         <a href="<?= site_url('kategori/' . $cat['slug']) ?>" class="coza-banner-overlay">
                             <div>
                                 <div class="coza-banner-title"><?= esc($cat['name']) ?></div>

@@ -1,4 +1,5 @@
 <?php
+use App\Models\ProductModel;
 /** @var list<array<string, mixed>> $categories */
 /** @var list<array<string, mixed>> $products */
 /** @var array<string, mixed>|null $activeCategory */
@@ -10,7 +11,7 @@
 
 <?= $this->section('content') ?>
 <!-- CozaStore Editorial Page Header -->
-<section class="coza-page-hero" style="background-image: url('<?= base_url('assets/img/coza/bg-01.jpg') ?>');">
+<section class="coza-page-hero" style="background-image: url('<?= ProductModel::assetUrl('assets/img/coza/bg-01.jpg') ?>');">
     <div class="container">
         <h1 class="mb-2"><?= $activeCategory !== null ? esc($activeCategory['name']) : 'Katalog Produk ShopEase' ?></h1>
         <p class="text-white-50 small mb-0">
