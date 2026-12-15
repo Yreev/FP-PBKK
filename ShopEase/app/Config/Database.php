@@ -204,7 +204,7 @@ class Database extends Config
         }
 
         // Auto-configure from DATABASE_URL (Supabase / Neon / Render / Railway)
-        $databaseUrl = getenv('DATABASE_URL') ?: ($_ENV['DATABASE_URL'] ?? '');
+        $databaseUrl = getenv('DATABASE_URL') ?: ($_ENV['DATABASE_URL'] ?? ($_SERVER['DATABASE_URL'] ?? ''));
         if (is_string($databaseUrl) && $databaseUrl !== '') {
             $parts = parse_url($databaseUrl);
             if (is_array($parts) && isset($parts['scheme'], $parts['host'])) {
@@ -222,16 +222,33 @@ class Database extends Config
                         ? $queryParams['sslmode']
                         : ($isInternal ? 'prefer' : 'require');
 
+                    $pgHost = (string) $parts['host'];
+                    $pgPort = (int) ($parts['port'] ?? 5432);
+                    $pgUser = isset($parts['user']) ? urldecode($parts['user']) : '';
+                    $pgPass = isset($parts['pass']) ? urldecode($parts['pass']) : '';
+                    $pgDb   = ltrim((string) ($parts['path'] ?? '/postgres'), '/');
+
+                    $esc = static fn (string $v): string => str_replace(['\\', "'"], ['\\\\', "\\'"], $v);
+
                     $this->default['DBDriver'] = 'Postgre';
-                    $this->default['hostname'] = $parts['host'];
-                    $this->default['port']     = (int) ($parts['port'] ?? 5432);
-                    $this->default['username'] = isset($parts['user']) ? urldecode($parts['user']) : '';
-                    $this->default['password'] = isset($parts['pass']) ? urldecode($parts['pass']) : '';
-                    $this->default['database'] = ltrim((string) ($parts['path'] ?? '/postgres'), '/');
+                    $this->default['hostname'] = $pgHost;
+                    $this->default['port']     = $pgPort;
+                    $this->default['username'] = $pgUser;
+                    $this->default['password'] = $pgPass;
+                    $this->default['database'] = $pgDb;
                     $this->default['schema']   = 'public';
                     $this->default['charset']  = 'utf8';
                     $this->default['DBCollat'] = '';
-                    $this->default['encrypt']  = ['sslmode' => $sslMode];
+                    $this->default['encrypt']  = false;
+                    $this->default['DSN']      = sprintf(
+                        "host='%s' port=%d dbname='%s' user='%s' password='%s' sslmode='%s' connect_timeout=10",
+                        $esc($pgHost),
+                        $pgPort,
+                        $esc($pgDb),
+                        $esc($pgUser),
+                        $esc($pgPass),
+                        $esc($sslMode)
+                    );
                 } elseif ($scheme === 'mysql') {
                     $this->default['DBDriver'] = 'MySQLi';
                     $this->default['hostname'] = $parts['host'];
