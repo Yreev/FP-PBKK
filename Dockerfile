@@ -9,7 +9,8 @@ RUN composer install \
     --no-interaction \
     --no-progress \
     --prefer-dist \
-    --optimize-autoloader
+    --optimize-autoloader \
+    --ignore-platform-req=ext-intl
 
 # Stage 2: Production PHP 8.4 + Apache runtime (PostgreSQL/Railway/Supabase & MySQL ready)
 FROM php:8.4-apache
