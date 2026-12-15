@@ -66,6 +66,7 @@ COPY --from=vendor /app/vendor ./vendor
 RUN mkdir -p writable/cache writable/logs writable/session writable/uploads/payments public/uploads/products \
     && chown -R www-data:www-data writable public/uploads \
     && chmod -R 755 writable public/uploads \
+    && sed -i 's/\r$//' /var/www/html/docker-entrypoint.sh \
     && chmod +x /var/www/html/docker-entrypoint.sh
 
 ENV PORT=8080
