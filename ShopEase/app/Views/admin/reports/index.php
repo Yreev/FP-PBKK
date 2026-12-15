@@ -14,9 +14,12 @@ $queryStr = http_build_query(array_filter($filters, static fn ($v): bool => $v !
             <div>
                 <span class="badge text-bg-success-subtle text-success border border-success-subtle mb-2">Laporan Penjualan</span>
                 <h1 class="h3 fw-bold mb-1">Laporan Penjualan ShopEase</h1>
-                <p class="text-muted small mb-0">Rekap transaksi, omzet terverifikasi, produk terlaris, dan ekspor CSV aman.</p>
+                <p class="text-muted small mb-0">Rekap transaksi, omzet terverifikasi, produk terlaris, serta ekspor laporan PDF &amp; CSV.</p>
             </div>
-            <div class="d-flex gap-2">
+            <div class="d-flex flex-wrap gap-2">
+                <a href="<?= site_url('admin/reports/pdf' . ($queryStr !== '' ? '?' . $queryStr : '')) ?>" class="btn btn-danger btn-sm rounded-pill px-3">
+                    Unduh PDF
+                </a>
                 <a href="<?= site_url('admin/reports/export' . ($queryStr !== '' ? '?' . $queryStr : '')) ?>" class="btn btn-se-primary btn-sm">
                     Unduh CSV
                 </a>

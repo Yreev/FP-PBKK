@@ -11,7 +11,7 @@ Very Ardiansyah (5025241026)
 - **Live demo:** https://shopease-fp-production.up.railway.app/
 - **Health check:** https://shopease-fp-production.up.railway.app/health
 - **Repository aplikasi:** https://github.com/Yreev/FP-PBKK
-- **Repository dokumentasi/pengumpulan:** https://github.com/AzzuraeL/ShopEase
+- **Repository dokumentasi/pengumpulan:** https://github.com/AzzuraeL/SHOPEASE-Web
 
 ## Cakupan Fitur
 
@@ -23,12 +23,13 @@ Very Ardiansyah (5025241026)
 | Pembayaran | Upload bukti transfer privat, verifikasi atau penolakan oleh admin, retry pembayaran yang ditolak |
 | Pesanan | Status order dan pembayaran terpisah, audit trail, pembatalan aman, konfirmasi pesanan selesai |
 | Operasional | Manajemen produk/kategori, update stok, packing, kurir, nomor resi, status pengiriman |
-| Pelaporan | Dashboard transaksi, omzet terverifikasi, produk terlaris, filter periode, ekspor CSV |
+| Pelaporan | Dashboard transaksi, omzet terverifikasi, produk terlaris, filter periode, generate laporan PDF (Dompdf), dan ekspor CSV |
 
 ## Teknologi
 
 - PHP 8.2+ dan CodeIgniter 4.7.7
 - PostgreSQL (Supabase/Railway) atau MySQL
+- Dompdf 3.1 (generate laporan transaksi PDF)
 - Bootstrap 5.3.9, JavaScript, dan aset frontend responsif
 - Docker, Apache, Railway/Render/Koyeb
 - PHPUnit dan Google Chrome Headless untuk pengujian fungsional
@@ -70,15 +71,13 @@ php spark db:seed DatabaseSeeder
 php spark serve
 ```
 
-Buka `http://localhost:8080/`. Akun demo tersedia setelah seeding:
+Buka `http://localhost:8080/`. Untuk membuat akun admin, operator, atau customer pada lingkungan lokal maupun produksi, gunakan perintah CLI berikut:
 
-| Role | Email | Password |
-| --- | --- | --- |
-| Admin | `admin@shopease.com` | `AdminShopEase123!` |
-| Operator | `operator@shopease.com` | `OperatorShopEase123!` |
-| Customer | `customer@shopease.com` | `CustomerShopEase123!` |
+```powershell
+php spark shopease:create-user "Nama Lengkap" user@domain.com admin
+```
 
-> Ganti atau hapus kredensial demo sebelum penggunaan produksi.
+> Kredensial akun tidak dicantumkan pada dokumentasi publik. Untuk detail akun awal hasil seeding lokal, periksa kode sumber seeder secara lokal dan segera ubah/hapus akun bawaan sebelum digunakan di lingkungan produksi.
 
 ## Verifikasi Kualitas
 

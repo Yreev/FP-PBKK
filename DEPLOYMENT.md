@@ -6,7 +6,7 @@ Panduan ini menjelaskan cara men-deploy **ShopEase Final Project** secara gratis
 
 ## Opsi Utama (Tanpa Kartu Kredit): Deploy di Railway.app
 
-Repository aplikasi (`Yreev/FP-PBKK`) sudah dilengkapi [ShopEase/Dockerfile](ShopEase/Dockerfile), [ShopEase/railway.json](ShopEase/railway.json), dan auto-parse `DATABASE_URL` yang otomatis mendukung **Railway Internal PostgreSQL** maupun **Supabase PostgreSQL**. Dokumentasi pengumpulan tersedia di `AzzuraeL/ShopEase`.
+Repository aplikasi (`Yreev/FP-PBKK`) sudah dilengkapi [ShopEase/Dockerfile](ShopEase/Dockerfile), [ShopEase/railway.json](ShopEase/railway.json), dan auto-parse `DATABASE_URL` yang otomatis mendukung **Railway Internal PostgreSQL** maupun **Supabase PostgreSQL**. Dokumentasi pengumpulan tersedia di `AzzuraeL/SHOPEASE-Web`.
 
 ### Langkah 1 — Buat Akun Railway & Project Baru
 1. Buka [railway.com](https://railway.com/) → klik **Login** → pilih **Login with GitHub** (tidak perlu kartu kredit untuk Free Trial / Free Plan).
@@ -49,7 +49,7 @@ Karena `Dockerfile` dan aplikasi berada di dalam folder `ShopEase/`:
    cookie.secure=true
    cookie.httponly=true
    cookie.samesite=Lax
-   encryption.key=hex2bin:9f4c2e1b8a7d6f5e4c3b2a1908f7e6d5c4b3a291807f6e5d4c3b2a1908f7e6d5
+   encryption.key=hex2bin:<GENERATE_64_KARAKTER_HEX_ACAK>
    SHOPEASE_AUTO_MIGRATE=true
    SHOPEASE_AUTO_SEED=true
    ```
@@ -67,10 +67,7 @@ Karena `Dockerfile` dan aplikasi berada di dalam folder `ShopEase/`:
 3. Buka browser Anda:
    - `https://<domain-railway-anda>.up.railway.app/health` → tampil `{"status":"ok","app":"ShopEase"}`.
    - `https://<domain-railway-anda>.up.railway.app/` → Website ShopEase (CozaStore UI) aktif!
-   - Login demo di `/login`:
-     - **Admin**: `admin@shopease.com` / `AdminShopEase123!`
-     - **Operator**: `operator@shopease.com` / `OperatorShopEase123!`
-     - **Customer**: `customer@shopease.com` / `CustomerShopEase123!`
+   - Login di `/login` menggunakan akun yang dibuat melalui `php spark shopease:create-user` atau akun awal hasil seeding lokal *(jangan gunakan kredensial default di produksi; segera buat akun baru dan nonaktifkan akun bawaan)*.
 
 ### Langkah 6 — Pasca-Deploy (Wajib)
 1. Kembali ke tab **Variables** → ubah `SHOPEASE_AUTO_SEED` menjadi `false` → **Deploy**.
@@ -126,7 +123,7 @@ Supabase menyediakan database **PostgreSQL 500 MB gratis** yang langsung kompati
 3. Jika diminta membuat Organization, beri nama bebas (mis. `Personal`), pilih plan **Free ($0/month)** → klik **Create organization**.
 4. Klik **New project**, lalu isi:
    - **Project name**: `shopease-fp`
-   - **Database Password**: buat password kuat **hanya huruf dan angka** (mis. `ShopEase2026Aman99`) agar tidak perlu URL-encoding di connection string. **Catat password ini baik-baik!**
+   - **Database Password**: buat password kuat **hanya huruf dan angka** agar tidak perlu URL-encoding di connection string. **Catat password ini baik-baik di password manager Anda!**
    - **Region**: pilih **Southeast Asia (Singapore)** agar latensi dari Indonesia paling rendah.
 5. Klik **Create new project** dan tunggu 1–2 menit hingga status proyek menjadi hijau (**Active**).
 6. Ambil **Connection String (Session Pooler — IPv4 Compatible)**:
@@ -139,7 +136,7 @@ Supabase menyediakan database **PostgreSQL 500 MB gratis** yang langsung kompati
      ```
 7. Ganti teks `[YOUR-PASSWORD]` (beserta tanda kurung sikunya!) dengan password database yang Anda buat di langkah 4. Contoh hasil akhir yang benar:
    ```text
-   postgresql://postgres.abcdefghijklmno:ShopEase2026Aman99@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres
+   postgresql://postgres.<PROJECT_REF>:<PASSWORD_DB_ANDA>@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres
    ```
    > **Catatan**: Jika password Anda telanjur memakai simbol khusus, encode simbolnya: `@` → `%40`, `#` → `%23`, `$` → `%24`, `%` → `%25`, `/` → `%2F`.
 
@@ -229,9 +226,9 @@ Buka URL aplikasi Anda di browser dan lakukan pemeriksaan berikut:
    - Buka `https://<url-anda>.onrender.com/` → halaman utama tampil dengan 5 kategori aktif & 8 produk aktif dari database Supabase (produk/kategori nonaktif tersembunyi).
    - Buka `/katalog` → coba pencarian (`Kopi`), filter kategori, dan urutkan harga.
 3. **Uji Alur Transaksi Lengkap**:
-   - **Customer**: Login di `/login` menggunakan `customer@shopease.com` / `CustomerShopEase123!` (atau daftar akun baru di `/register`) → tambah produk ke keranjang → buka `/checkout` → buat pesanan → unggah bukti transfer di `/pesanan/<NO-ORDER>`.
-   - **Admin**: Login menggunakan `admin@shopease.com` / `AdminShopEase123!` → buka `/admin/orders` → lihat bukti bayar privat → klik **Setujui & Verifikasi Pembayaran** → cek `/admin/reports` & klik **Unduh CSV**.
-   - **Operator**: Login menggunakan `operator@shopease.com` / `OperatorShopEase123!` → buka `/admin/orders` → pilih status **Dikirim**, isi kurir & nomor resi → simpan.
+   - **Customer**: Daftar akun baru di `/register` (atau login akun customer) → tambah produk ke keranjang → buka `/checkout` → buat pesanan → unggah bukti transfer di `/pesanan/<NO-ORDER>`.
+   - **Admin**: Login dengan akun role `admin` → buka `/admin/orders` → lihat bukti bayar privat → klik **Setujui & Verifikasi Pembayaran** → cek `/admin/reports` & klik **Unduh CSV**.
+   - **Operator**: Login dengan akun role `operator` → buka `/admin/orders` → pilih status **Dikirim**, isi kurir & nomor resi → simpan.
    - **Customer**: Login kembali → buka `/pesanan/<NO-ORDER>` → klik **Pesanan Diterima (Selesai)**.
 4. **Cek Tabel di Supabase**:
    Buka dashboard Supabase → menu **Table Editor** → Anda akan melihat ke-12 tabel (`users`, `categories`, `products`, `product_images`, `addresses`, `carts`, `cart_items`, `orders`, `order_items`, `payments`, `shipments`, `order_status_logs`) terisi data transaksi secara real-time!

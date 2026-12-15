@@ -75,6 +75,21 @@ erDiagram
 | **Unrestricted File Upload** | Validasi server-side MIME type, ekstensi, ukuran maks. `2 MB`, magic-bytes (`getimagesize()` / header `%PDF-`), nama file acak (`getRandomName()`), bukti bayar disimpan di luar webroot (`writable/uploads/payments/`), serta `.htaccess` menolak eksekusi script di `public/uploads/products/`. |
 | **CSV Formula Injection** | [ReportController::exportCsv()](app/Controllers/Admin/ReportController.php) men-sanitasi sel yang diawali `=`, `+`, `-`, `@`, `\t`, `\r`. |
 
+## Menu, Endpoint, & Akses Non-GUI
+
+1. **Hanya via CLI / Endpoint Langsung (tidak ada tombol GUI sama sekali):**
+   - `GET /health` — Endpoint JSON healthcheck (`{"status":"ok","app":"ShopEase"}`) untuk Railway, Docker, dan monitoring.
+   - **Membuat / mempromosikan akun `admin` & `operator`** — Sengaja tidak disediakan form GUI (anti *privilege escalation*). Hanya lewat CLI [CreateUser.php](app/Commands/CreateUser.php) (`php spark shopease:create-user`) atau query SQL pada tabel `users`.
+   - **Migrasi & Seeding Database** — Hanya lewat CLI (`php spark migrate`, `php spark db:seed DatabaseSeeder`) atau variabel startup `SHOPEASE_AUTO_MIGRATE` / `SHOPEASE_AUTO_SEED`.
+2. **Tidak Ada di Navbar Utama (harus lewat URL langsung atau tombol di sub-halaman):**
+   - `GET /akun` (Profil & Buku Alamat) bagi `admin` & `operator` — Di [navbar.php](app/Views/layouts/navbar.php), tombol kanan atas mengarah ke `/admin` atau `/operator`, namun rute `/akun` tetap dapat dibuka langsung via address bar.
+   - `GET /admin/categories` (Manajemen Kategori) — Tidak muncul di top navbar staff; diakses lewat tombol **Kategori** di dalam `/admin`, `/operator`, `/admin/products`, atau URL langsung `/admin/categories`.
+   - `GET /admin/reports/pdf` & `GET /admin/reports/export` (Ekspor PDF & CSV) — Hanya tersedia melalui tombol **Unduh PDF** (Dompdf) dan **Unduh CSV** di halaman `/admin/reports` (khusus `admin`).
+   - `GET /bukti-pembayaran/{orderNumber}` — Stream file bukti transfer privat; diakses dari tautan di detail pesanan pemilik atau admin/operator.
+3. **Diblokir Secara Sengaja oleh RBAC / Visibilitas:**
+   - **Produk & Kategori Nonaktif** (`status = 'tidak_tersedia'` / `is_active = 0`) — Tidak tampil di GUI storefront dan menghasilkan `404` bila diakses langsung; hanya dikelola melalui `/admin/products` dan `/admin/categories`.
+   - **Pembatasan Lintas Role** — `admin` & `operator` diblokir dari `/checkout` dan `/pesanan` (khusus `customer`); `operator` diblokir dari `/admin`, `/admin/reports`, dan aksi verifikasi/penolakan pembayaran (khusus `admin`).
+
 ## Tampilan Aplikasi (12 Screenshot Chrome)
 
 Seluruh tangkapan layar diambil otomatis oleh **Google Chrome Headless** dengan pemeriksaan ketat **0 runtime error, 0 CSP violation, 0 broken image, dan 0 horizontal overflow**:
@@ -115,8 +130,8 @@ Seluruh tangkapan layar diambil otomatis oleh **Google Chrome Headless** dengan 
 ![Pesanan Selesai oleh Customer](docs/screenshots/10-order-completed.png)
 *Gambar 10. Customer mengonfirmasi penerimaan paket sehingga pesanan berstatus `Selesai` dan pengiriman `Terkirim`.*
 
-![Laporan Penjualan & Ekspor CSV Admin](docs/screenshots/11-admin-sales-report.png)
-*Gambar 11. Halaman `/admin/reports` menyajikan omzet terverifikasi, rekap per status, produk terlaris, dan tombol Unduh CSV.*
+![Laporan Penjualan, Ekspor PDF & CSV Admin](docs/screenshots/11-admin-sales-report.png)
+*Gambar 11. Halaman `/admin/reports` menyajikan omzet terverifikasi, rekap per status, produk terlaris, serta tombol Unduh PDF (Dompdf) dan Unduh CSV.*
 
 ![Tampilan Mobile 390px](docs/screenshots/12-mobile-catalog.png)
 *Gambar 12. Tampilan responsif layar ponsel `390×844` piksel tanpa luapan horizontal.*

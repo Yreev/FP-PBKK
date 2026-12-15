@@ -6,6 +6,8 @@ use App\Controllers\BaseController;
 use App\Models\OrderModel;
 use App\Models\PaymentModel;
 use CodeIgniter\HTTP\ResponseInterface;
+use Dompdf\Dompdf;
+use Dompdf\Options;
 
 class ReportController extends BaseController
 {
@@ -17,9 +19,54 @@ class ReportController extends BaseController
     }
 
     /**
-     * Laporan rekap penjualan berdasarkan periode dan status (FR-019).
+     * Laporan rekap penjualan berdasarkan periode dan status.
      */
     public function index(): string
+    {
+        $report = $this->buildReportPayload();
+
+        $data = array_merge(
+            $this->baseViewData('Laporan Penjualan — ShopEase', 'admin_reports'),
+            $report
+        );
+
+        return view('admin/reports/index', $data);
+    }
+
+    /**
+     * Generate Laporan Transaksi Penjualan dalam format PDF menggunakan Dompdf.
+     */
+    public function exportPdf(): ResponseInterface
+    {
+        $report = $this->buildReportPayload();
+        $report['generatedAt'] = date('d M Y, H:i') . ' WIB';
+
+        $html = view('admin/reports/pdf', $report);
+
+        $options = new Options();
+        $options->setIsRemoteEnabled(false);
+        $options->setIsPhpEnabled(false);
+        $options->setIsHtml5ParserEnabled(true);
+        $options->setDefaultFont('DejaVu Sans');
+
+        $dompdf = new Dompdf($options);
+        $dompdf->loadHtml($html, 'UTF-8');
+        $dompdf->setPaper('A4', 'portrait');
+        $dompdf->render();
+
+        $filename = 'laporan-penjualan-shopease-' . date('Ymd-His') . '.pdf';
+
+        return $this->response
+            ->setHeader('Content-Type', 'application/pdf')
+            ->setHeader('Content-Disposition', 'attachment; filename="' . $filename . '"')
+            ->setHeader('X-Content-Type-Options', 'nosniff')
+            ->setBody((string) $dompdf->output());
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function buildReportPayload(): array
     {
         [$startDate, $endDate, $status] = $this->parseFilters();
         $rows                           = $this->fetchReportOrders($startDate, $endDate, $status);
@@ -47,7 +94,6 @@ class ReportController extends BaseController
 
         $avgOrderValue = $verifiedCount > 0 ? round($verifiedRevenue / $verifiedCount, 2) : 0.0;
 
-        // Produk terlaris berdasarkan order_items dari pesanan non-batal
         $topBuilder = $this->orderModel->db->table('order_items')
             ->select('order_items.product_name, SUM(order_items.quantity) AS total_qty, SUM(order_items.subtotal) AS total_sales')
             ->join('orders', 'orders.id_order = order_items.id_order')
@@ -67,27 +113,22 @@ class ReportController extends BaseController
             ->get()
             ->getResultArray();
 
-        $data = array_merge(
-            $this->baseViewData('Laporan Penjualan — ShopEase', 'admin_reports'),
-            [
-                'orders'          => $rows,
-                'totalOrders'     => $totalOrders,
-                'verifiedCount'   => $verifiedCount,
-                'verifiedRevenue' => $verifiedRevenue,
-                'avgOrderValue'   => $avgOrderValue,
-                'statusBreakdown' => $statusBreakdown,
-                'topProducts'     => $topProducts,
-                'statusLabels'    => OrderModel::ORDER_STATUS_LABELS,
-                'paymentLabels'   => OrderModel::PAYMENT_STATUS_LABELS,
-                'filters'         => [
-                    'start_date' => $startDate,
-                    'end_date'   => $endDate,
-                    'status'     => $status,
-                ],
-            ]
-        );
-
-        return view('admin/reports/index', $data);
+        return [
+            'orders'          => $rows,
+            'totalOrders'     => $totalOrders,
+            'verifiedCount'   => $verifiedCount,
+            'verifiedRevenue' => $verifiedRevenue,
+            'avgOrderValue'   => $avgOrderValue,
+            'statusBreakdown' => $statusBreakdown,
+            'topProducts'     => $topProducts,
+            'statusLabels'    => OrderModel::ORDER_STATUS_LABELS,
+            'paymentLabels'   => OrderModel::PAYMENT_STATUS_LABELS,
+            'filters'         => [
+                'start_date' => $startDate,
+                'end_date'   => $endDate,
+                'status'     => $status,
+            ],
+        ];
     }
 
     /**

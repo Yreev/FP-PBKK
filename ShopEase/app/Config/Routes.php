@@ -72,6 +72,7 @@ $routes->group('admin', ['filter' => 'auth:admin'], static function (RouteCollec
     $routes->post('orders/(:num)/cancel', [AdminOrderController::class, 'cancelOrder']);
     $routes->get('reports', [ReportController::class, 'index']);
     $routes->get('reports/export', [ReportController::class, 'exportCsv']);
+    $routes->get('reports/pdf', [ReportController::class, 'exportPdf']);
 });
 
 // Protected Operator Dashboard

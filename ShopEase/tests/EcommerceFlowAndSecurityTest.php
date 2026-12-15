@@ -241,6 +241,9 @@ final class EcommerceFlowAndSecurityTest extends TestCase
         $opReportsAttempt = $this->request($operator, '/admin/reports');
         self::assertSame(302, $opReportsAttempt['status']);
 
+        $opPdfAttempt = $this->request($operator, '/admin/reports/pdf');
+        self::assertSame(302, $opPdfAttempt['status']);
+
         // 7. Admin rejects payment -> customer re-uploads -> Admin verifies (AC-11)
         $admin          = $this->loginAs('admin');
         $admOrderDetail = $this->request($admin, '/admin/orders/' . $orderId);
@@ -311,6 +314,11 @@ final class EcommerceFlowAndSecurityTest extends TestCase
         self::assertSame(200, $csvRes['status']);
         self::assertStringContainsString('text/csv', $csvRes['headers']['content-type'] ?? '');
         self::assertStringContainsString($orderNumber, $csvRes['body']);
+
+        $pdfRes = $this->request($admin, '/admin/reports/pdf');
+        self::assertSame(200, $pdfRes['status']);
+        self::assertStringContainsString('application/pdf', $pdfRes['headers']['content-type'] ?? '');
+        self::assertStringStartsWith('%PDF-', $pdfRes['body']);
 
         // 11. Customer cancellation restores stock cleanly
         $coffeeDetail = $this->request($customer, '/produk/kopi-arabika-gayo-roast');
