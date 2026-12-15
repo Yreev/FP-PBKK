@@ -204,17 +204,43 @@ class Database extends Config
         }
 
         // Auto-configure from DATABASE_URL (Supabase / Neon / Render / Railway)
-        $databaseUrl = getenv('DATABASE_URL') ?: ($_ENV['DATABASE_URL'] ?? ($_SERVER['DATABASE_URL'] ?? ''));
-        if (is_string($databaseUrl) && $databaseUrl !== '') {
-            $parts = parse_url($databaseUrl);
-            if (is_array($parts) && isset($parts['scheme'], $parts['host'])) {
-                $scheme = strtolower($parts['scheme']);
+        // Menggunakan regex greedy sampai '@' terakhir agar password dengan karakter khusus (#, @, :, ?, /) tetap terbaca.
+        $databaseUrl = trim((string) (getenv('DATABASE_URL') ?: ($_ENV['DATABASE_URL'] ?? ($_SERVER['DATABASE_URL'] ?? ''))));
+        if ($databaseUrl !== '') {
+            $parsed = null;
+            if (preg_match('#^(postgres(?:ql)?|mysql)://([^:@/]+):(.+)@([^@:/?\#]+)(?::(\d+))?/([^?\#]+)(?:\?(.*))?$#i', $databaseUrl, $m) === 1) {
+                $parsed = [
+                    'scheme' => strtolower($m[1]),
+                    'user'   => rawurldecode($m[2]),
+                    'pass'   => rawurldecode($m[3]),
+                    'host'   => $m[4],
+                    'port'   => $m[5] !== '' ? (int) $m[5] : null,
+                    'db'     => ltrim($m[6], '/'),
+                    'query'  => $m[7] ?? '',
+                ];
+            } else {
+                $parts = parse_url($databaseUrl);
+                if (is_array($parts) && isset($parts['scheme'], $parts['host'])) {
+                    $parsed = [
+                        'scheme' => strtolower((string) $parts['scheme']),
+                        'user'   => isset($parts['user']) ? urldecode((string) $parts['user']) : '',
+                        'pass'   => isset($parts['pass']) ? urldecode((string) $parts['pass']) : '',
+                        'host'   => (string) $parts['host'],
+                        'port'   => isset($parts['port']) ? (int) $parts['port'] : null,
+                        'db'     => ltrim((string) ($parts['path'] ?? ''), '/'),
+                        'query'  => (string) ($parts['query'] ?? ''),
+                    ];
+                }
+            }
+
+            if ($parsed !== null) {
+                $scheme = $parsed['scheme'];
                 if (in_array($scheme, ['postgres', 'postgresql'], true)) {
                     $queryParams = [];
-                    if (isset($parts['query'])) {
-                        parse_str($parts['query'], $queryParams);
+                    if ($parsed['query'] !== '') {
+                        parse_str($parsed['query'], $queryParams);
                     }
-                    $host = strtolower((string) $parts['host']);
+                    $host = strtolower($parsed['host']);
                     $isInternal = str_ends_with($host, '.railway.internal')
                         || str_ends_with($host, '.internal')
                         || in_array($host, ['localhost', '127.0.0.1', 'postgres', 'db'], true);
@@ -222,11 +248,11 @@ class Database extends Config
                         ? $queryParams['sslmode']
                         : ($isInternal ? 'prefer' : 'require');
 
-                    $pgHost = (string) $parts['host'];
-                    $pgPort = (int) ($parts['port'] ?? 5432);
-                    $pgUser = isset($parts['user']) ? urldecode($parts['user']) : '';
-                    $pgPass = isset($parts['pass']) ? urldecode($parts['pass']) : '';
-                    $pgDb   = ltrim((string) ($parts['path'] ?? '/postgres'), '/');
+                    $pgHost = $parsed['host'];
+                    $pgPort = $parsed['port'] ?? 5432;
+                    $pgUser = $parsed['user'];
+                    $pgPass = $parsed['pass'];
+                    $pgDb   = $parsed['db'] !== '' ? $parsed['db'] : 'postgres';
 
                     $esc = static fn (string $v): string => str_replace(['\\', "'"], ['\\\\', "\\'"], $v);
 
@@ -251,11 +277,11 @@ class Database extends Config
                     );
                 } elseif ($scheme === 'mysql') {
                     $this->default['DBDriver'] = 'MySQLi';
-                    $this->default['hostname'] = $parts['host'];
-                    $this->default['port']     = (int) ($parts['port'] ?? 3306);
-                    $this->default['username'] = isset($parts['user']) ? urldecode($parts['user']) : '';
-                    $this->default['password'] = isset($parts['pass']) ? urldecode($parts['pass']) : '';
-                    $this->default['database'] = ltrim((string) ($parts['path'] ?? '/db_shopease'), '/');
+                    $this->default['hostname'] = $parsed['host'];
+                    $this->default['port']     = $parsed['port'] ?? 3306;
+                    $this->default['username'] = $parsed['user'];
+                    $this->default['password'] = $parsed['pass'];
+                    $this->default['database'] = $parsed['db'] !== '' ? $parsed['db'] : 'db_shopease';
                 }
             }
         }
