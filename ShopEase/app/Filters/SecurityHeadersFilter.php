@@ -43,8 +43,8 @@ class SecurityHeadersFilter implements FilterInterface
             $response->setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
         }
 
-        // Nonaktifkan caching browser pada halaman privat/terautentikasi
-        if (session()->get('isLoggedIn')) {
+        // Nonaktifkan caching browser pada halaman privat/terautentikasi (tanpa memulai session baru pada route stateless seperti /health)
+        if (session_status() === PHP_SESSION_ACTIVE && ! empty($_SESSION['isLoggedIn'])) {
             $response->setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
             $response->setHeader('Pragma', 'no-cache');
         }
