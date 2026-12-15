@@ -2,6 +2,10 @@
 
 ShopEase adalah aplikasi e-commerce full-stack berbasis CodeIgniter 4 yang mencakup katalog publik, autentikasi multi-role, keranjang persisten, checkout, pembayaran manual, pemenuhan pesanan, dan laporan penjualan.
 
+## Identitas
+
+Very Ardiansyah (5025241026)
+
 ## Tautan Proyek
 
 - **Live demo:** https://shopease-fp-production.up.railway.app/
