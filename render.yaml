@@ -12,7 +12,7 @@ services:
       - key: app.indexPage
         value: ""
       - key: app.forceGlobalSecureRequests
-        value: "true"
+        value: "false"
       - key: cookie.secure
         value: "true"
       - key: cookie.httponly

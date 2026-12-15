@@ -45,7 +45,7 @@ Karena `Dockerfile` dan aplikasi berada di dalam folder `ShopEase/`:
    CI_ENVIRONMENT=production
    app.baseURL=https://fp-pbkk-production.up.railway.app/
    app.indexPage=
-   app.forceGlobalSecureRequests=true
+   app.forceGlobalSecureRequests=false
    cookie.secure=true
    cookie.httponly=true
    cookie.samesite=Lax

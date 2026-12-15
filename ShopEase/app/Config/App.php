@@ -22,6 +22,22 @@ class App extends BaseConfig
     {
         parent::__construct();
 
+        // Honor TLS termination behind cloud reverse proxies (Railway, Render, Koyeb, Cloudflare)
+        if (strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https') {
+            $_SERVER['HTTPS'] = 'on';
+        }
+
+        // Prevent HTTP 307 redirect loops on internal PaaS healthchecks (/health) or edge-terminated TLS
+        $reqPath = parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+        if (
+            $reqPath === '/health'
+            || getenv('RAILWAY_ENVIRONMENT') !== false
+            || getenv('RAILWAY_PUBLIC_DOMAIN') !== false
+            || getenv('RENDER') !== false
+        ) {
+            $this->forceGlobalSecureRequests = false;
+        }
+
         if (PHP_SAPI === 'cli-server' && isset($_SERVER['HTTP_HOST']) && preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/', (string) $_SERVER['HTTP_HOST'])) {
             $this->baseURL = 'http://' . $_SERVER['HTTP_HOST'] . '/';
         }
