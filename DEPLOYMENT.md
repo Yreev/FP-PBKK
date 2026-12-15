@@ -6,12 +6,12 @@ Panduan ini menjelaskan cara men-deploy **ShopEase Final Project** secara gratis
 
 ## Opsi Utama (Tanpa Kartu Kredit): Deploy di Railway.app
 
-Repository Anda (`AzzuraeL/FP-PBKK`) sudah dilengkapi [ShopEase/Dockerfile](ShopEase/Dockerfile), [ShopEase/railway.json](ShopEase/railway.json), dan auto-parse `DATABASE_URL` yang otomatis mendukung **Railway Internal PostgreSQL** maupun **Supabase PostgreSQL**.
+Repository aplikasi (`Yreev/FP-PBKK`) sudah dilengkapi [ShopEase/Dockerfile](ShopEase/Dockerfile), [ShopEase/railway.json](ShopEase/railway.json), dan auto-parse `DATABASE_URL` yang otomatis mendukung **Railway Internal PostgreSQL** maupun **Supabase PostgreSQL**. Dokumentasi pengumpulan tersedia di `AzzuraeL/ShopEase`.
 
 ### Langkah 1 — Buat Akun Railway & Project Baru
 1. Buka [railway.com](https://railway.com/) → klik **Login** → pilih **Login with GitHub** (tidak perlu kartu kredit untuk Free Trial / Free Plan).
 2. Di Dashboard Railway, klik **New Project** → pilih **Deploy from GitHub repo**.
-3. Pilih repository **`AzzuraeL/FP-PBKK`** → klik **Deploy Now** (atau **Add Variables** dulu).
+3. Pilih repository **`Yreev/FP-PBKK`** → klik **Deploy Now** (atau **Add Variables** dulu).
 
 ### Langkah 2 — Set Root Directory ke `ShopEase` (WAJIB!)
 Karena `Dockerfile` dan aplikasi berada di dalam folder `ShopEase/`:

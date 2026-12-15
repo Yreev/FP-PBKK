@@ -1,5 +1,7 @@
 # ShopEase — Full E-Commerce CodeIgniter 4 (Final Project PBKK)
 
+**Live demo:** https://shopease-fp-production.up.railway.app/ · **Health:** https://shopease-fp-production.up.railway.app/health
+
 **ShopEase** adalah aplikasi e-commerce utuh berbasis **CodeIgniter 4.7.7**, **PostgreSQL (Supabase) / MySQL (`db_shopease`)**, dan **Bootstrap 5.3.9** yang memenuhi seluruh spesifikasi **PRD ShopEase v1.0** (`FR-001` s.d. `FR-020`, `BR-001` s.d. `BR-012`, `AC-01` s.d. `AC-14`), diperkuat standar keamanan **OWASP Top 10** (`0 known vulnerabilities`), dan siap di-deploy gratis ke cloud menggunakan Docker + Supabase.
 
 ## Daftar Isi

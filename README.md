@@ -1,48 +1,91 @@
-# Final Project PBKK · ShopEase Full E-Commerce (CodeIgniter 4)
+# ShopEase — Final Project PBKK
 
-## Ringkasan Proyek
+ShopEase adalah aplikasi e-commerce full-stack berbasis CodeIgniter 4 yang mencakup katalog publik, autentikasi multi-role, keranjang persisten, checkout, pembayaran manual, pemenuhan pesanan, dan laporan penjualan.
 
-**ShopEase Final Project** adalah implementasi penuh, siap deploy (*production-ready*), dan bebas kerentanan (*0 known vulnerabilities*) dari **Product Requirement Document (PRD) ShopEase v1.0** menggunakan **CodeIgniter 4.7.7**, **PostgreSQL (Supabase) / MySQL (`db_shopease`)**, dan **Bootstrap 5.3.9**.
+## Tautan Proyek
 
-Seluruh 6 tahap pengembangan telah diimplementasikan secara menyeluruh dalam satu aplikasi terpadu:
+- **Live demo:** https://shopease-fp-production.up.railway.app/
+- **Health check:** https://shopease-fp-production.up.railway.app/health
+- **Repository aplikasi:** https://github.com/Yreev/FP-PBKK
+- **Repository dokumentasi/pengumpulan:** https://github.com/AzzuraeL/ShopEase
 
-1. **Public Storefront Terintegrasi Database** — Homepage, katalog dengan pencarian/filter/sorting/pagination, halaman kategori, dan detail produk + galeri gambar (produk & kategori nonaktif disembunyikan sesuai `BR-002` & `AC-04`).
-2. **Authentication, RBAC & Address Book** — Registrasi & login dengan rate limiting, `password_hash()`, `session()->regenerate(true)`, proteksi `AuthFilter` per role (`customer`, `admin`, `operator`), profil `/akun`, dan buku alamat pengiriman.
-3. **Product & Inventory Management** — CRUD kategori & produk dengan relasi Foreign Key, multi-upload & galeri gambar (validasi MIME/ekstensi/magic-bytes `getimagesize`), quick stock update, filter stok rendah/habis, dan statistik Dashboard Product.
-4. **Persistent Shopping Cart** — Keranjang tamu di session yang otomatis digabung ke tabel `carts`/`cart_items` saat login, ubah kuantitas, batas stok server-side (`BR-003`), dan kalkulasi gratis ongkir reguler ≥ Rp 500.000.
-5. **Transactional Checkout & Private Payment Proof** — Checkout dengan proteksi *double-submit* (token idempotensi), harga snapshot (`order_items`), kalkulasi ulang total di backend, pengurangan stok atomik bersyarat (`WHERE stock >= qty`), serta unggah bukti transfer ke direktori **privat** `writable/uploads/payments/` yang dilayani lewat endpoint terotorisasi anti-IDOR.
-6. **Order Management, Fulfillment & Sales Reports** — Pemisahan kewenangan ketat: Admin memverifikasi/menolak pembayaran & melihat laporan penjualan + ekspor CSV (anti formula injection), sedangkan Operator/Admin mengelola pengemasan, input kurir/resi, dan audit trail status (`order_status_logs`).
+## Cakupan Fitur
 
-## Tautan Dokumentasi
-
-- **[Dokumentasi Teknis Lengkap (ShopEase/README.md)](ShopEase/README.md)** — Arsitektur MVC + Security Filter, ERD 12 tabel, pemetaan PRD FR-001..FR-020 & AC-01..AC-14, audit keamanan OWASP, 12 tangkapan layar Google Chrome, serta panduan pengujian otomatis.
-- **[Panduan Free Cloud Deployment (DEPLOYMENT.md)](DEPLOYMENT.md)** — Panduan deploy gratis menggunakan **Render.com (Docker) + Supabase PostgreSQL**, **Koyeb + Neon**, atau shared hosting PHP+MySQL.
-- **[Skrip SQL MySQL](ShopEase/database/db_shopease.sql)** & **[Skrip SQL PostgreSQL / Supabase](ShopEase/database/db_shopease_supabase.sql)** — Skema lengkap 12 tabel.
-- **[Docker & Render Blueprint](render.yaml)** — [Dockerfile](ShopEase/Dockerfile) & [docker-entrypoint.sh](ShopEase/docker-entrypoint.sh).
-
-## Status Verifikasi Kualitas & Keamanan
-
-| Pemeriksaan | Hasil |
+| Area | Fitur utama |
 | --- | --- |
-| `composer audit` (Dependensi PHP) | **0 security advisories** (`codeigniter4/framework v4.7.7`) |
-| PHPUnit End-to-End & Security Suite | **23 tests, 408 assertions — OK** |
-| Google Chrome Headless Smoke Test | **Lulus seluruh alur E-Commerce, 0 runtime errors, 0 CSP violations, 0 horizontal overflow** |
-| OWASP Security Headers | `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Content-Security-Policy` (`script-src 'self'` tanpa `unsafe-inline`), `Referrer-Policy`, `Permissions-Policy`, `HSTS` (HTTPS) |
+| Storefront | Homepage, katalog, pencarian, filter kategori, sorting, pagination, detail produk, galeri gambar |
+| Akun | Registrasi, login, logout, profile, address book, session security, role-based access control |
+| Belanja | Keranjang guest/session, sinkronisasi keranjang saat login, validasi stok, checkout, ongkir gratis berdasarkan minimum transaksi |
+| Pembayaran | Upload bukti transfer privat, verifikasi atau penolakan oleh admin, retry pembayaran yang ditolak |
+| Pesanan | Status order dan pembayaran terpisah, audit trail, pembatalan aman, konfirmasi pesanan selesai |
+| Operasional | Manajemen produk/kategori, update stok, packing, kurir, nomor resi, status pengiriman |
+| Pelaporan | Dashboard transaksi, omzet terverifikasi, produk terlaris, filter periode, ekspor CSV |
 
-## Menjalankan Lokal Cepat
+## Teknologi
+
+- PHP 8.2+ dan CodeIgniter 4.7.7
+- PostgreSQL (Supabase/Railway) atau MySQL
+- Bootstrap 5.3.9, JavaScript, dan aset frontend responsif
+- Docker, Apache, Railway/Render/Koyeb
+- PHPUnit dan Google Chrome Headless untuk pengujian fungsional
+
+## Dokumentasi
+
+- **[Dokumentasi teknis lengkap](ShopEase/README.md)** — arsitektur MVC, alur keamanan, ERD 12 tabel, state machine order, pemetaan requirement, screenshot, instalasi, dan pengujian.
+- **[Panduan deployment](DEPLOYMENT.md)** — konfigurasi Docker, Railway, PostgreSQL, environment variables, health check, dan troubleshooting.
+- **[Schema PostgreSQL/Supabase](ShopEase/database/db_shopease_supabase.sql)** dan **[schema MySQL](ShopEase/database/db_shopease.sql)**.
+- **[Kumpulan screenshot](ShopEase/docs/screenshots/)** — alur storefront, checkout, admin, operator, laporan, dan tampilan mobile.
+
+## Struktur Repository
+
+```text
+.
+├── README.md                 # Ringkasan proyek dan entry point dokumentasi
+├── DEPLOYMENT.md             # Panduan deployment cloud
+├── render.yaml               # Blueprint deployment Render
+└── ShopEase/
+    ├── app/                  # Controllers, Models, Views, Filters, Config
+    ├── database/             # Migrations, seeders, schema SQL
+    ├── docs/screenshots/     # Bukti visual fitur aplikasi
+    ├── public/               # Webroot dan aset publik
+    ├── tests/                # Unit, feature, security, dan browser tests
+    ├── Dockerfile
+    └── composer.json
+```
+
+## Menjalankan Secara Lokal
 
 ```powershell
 Set-Location -LiteralPath .\ShopEase
 composer install
 if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -Destination .env }
 
-# Atur koneksi MySQL lokal atau DATABASE_URL Supabase pada .env, lalu:
+# Isi DATABASE_URL atau konfigurasi database lokal pada .env
 php spark migrate
 php spark db:seed DatabaseSeeder
 php spark serve
 ```
 
-Akses `http://localhost:8080/`. Akun demo bawaan seeder:
-- **Admin**: `admin@shopease.com` / `AdminShopEase123!`
-- **Operator**: `operator@shopease.com` / `OperatorShopEase123!`
-- **Customer**: `customer@shopease.com` / `CustomerShopEase123!`
+Buka `http://localhost:8080/`. Akun demo tersedia setelah seeding:
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@shopease.com` | `AdminShopEase123!` |
+| Operator | `operator@shopease.com` | `OperatorShopEase123!` |
+| Customer | `customer@shopease.com` | `CustomerShopEase123!` |
+
+> Ganti atau hapus kredensial demo sebelum penggunaan produksi.
+
+## Verifikasi Kualitas
+
+```powershell
+composer audit
+php spark routes
+vendor\bin\phpunit --no-coverage --testdox
+```
+
+Implementasi mencakup CSRF, session regeneration, RBAC, validasi upload, private payment proof, query terparameterisasi, security headers, proteksi IDOR, validasi stok atomik, dan sanitasi ekspor CSV.
+
+## Lisensi
+
+Proyek ini menggunakan lisensi MIT. Lihat [ShopEase/LICENSE](ShopEase/LICENSE).
